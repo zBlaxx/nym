@@ -10,6 +10,7 @@
   :root {
     --bg: #0b0d12; --card: #141821; --line: #232a37; --ink: #e8ecf3;
     --ink-2: #a9b2c3; --faint: #6b7588; --accent: #f2c94c;
+    --ok: #4cd38a; --warn: #f2994a; --full: #eb5757;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -51,6 +52,30 @@
   ol { margin: 0; padding-left: 22px; color: var(--ink-2); }
   ol li { margin-bottom: 6px; }
   ol b { color: var(--ink); }
+  /* Saturation en direct (API Nym) : vert < 90 %, orange 90-100 %, rouge > 100 % */
+  .sat { margin-top: 14px; }
+  .sat-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .sat-bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .6s; }
+  .sat-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--faint); margin-top: 6px; }
+  .sat-val { font-weight: 700; color: var(--ok); }
+  .warn .sat-bar i { background: var(--warn); } .warn .sat-val { color: var(--warn); }
+  .full .sat-bar i { background: var(--full); } .full .sat-val { color: var(--full); }
+  .ids { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+  .ids th { text-align: left; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 700; padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
+  .ids td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--ink-2); }
+  .ids tr:last-child td { border-bottom: 0; }
+  .ids .flag { width: 20px; height: 15px; vertical-align: -2px; margin-right: 8px; }
+  .ids .id { font-family: ui-monospace, Consolas, monospace; font-weight: 600; color: var(--ink); }
+  .ids .sat-val { font-weight: 600; color: var(--faint); }
+  .ids .ok { color: var(--ok); } .ids .warn { color: var(--warn); } .ids .full { color: var(--full); }
+  .ids td:last-child { text-align: right; }
+  .copy {
+    background: transparent; border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px;
+    padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; transition: border-color .2s, color .2s;
+  }
+  .copy:hover { border-color: var(--accent); color: var(--accent); }
+  .copy.done { border-color: var(--ok); color: var(--ok); }
+  .note { color: var(--faint); font-size: 13px; margin: 14px 0 0; }
   .contact a { color: var(--accent); }
   footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13px; }
   footer p { margin: 0; }
@@ -71,24 +96,28 @@
         <div class="num">#1</div>
         <div class="country"><img class="flag" src="flags/fr.svg" alt="">France</div>
         <div class="meta">Node ID <b>33</b> · Mixnode</div>
+        <div class="sat" data-sat="33" hidden><div class="sat-bar"><i></i></div><div class="sat-label"><span>Saturation</span><span class="sat-val"></span></div></div>
         <div class="go">View in explorer →</div>
       </a>
       <a class="card" href="https://nym.com/explorer/nym-node/867" target="_blank" rel="noopener">
         <div class="num">#2</div>
         <div class="country"><img class="flag" src="flags/ca.svg" alt="">Canada</div>
         <div class="meta">Node ID <b>867</b> · Mixnode</div>
+        <div class="sat" data-sat="867" hidden><div class="sat-bar"><i></i></div><div class="sat-label"><span>Saturation</span><span class="sat-val"></span></div></div>
         <div class="go">View in explorer →</div>
       </a>
       <a class="card" href="https://nym.com/explorer/nym-node/1682" target="_blank" rel="noopener">
         <div class="num">#3</div>
         <div class="country"><img class="flag" src="flags/es.svg" alt="">Spain</div>
         <div class="meta">Node ID <b>1682</b> · Mixnode</div>
+        <div class="sat" data-sat="1682" hidden><div class="sat-bar"><i></i></div><div class="sat-label"><span>Saturation</span><span class="sat-val"></span></div></div>
         <div class="go">View in explorer →</div>
       </a>
       <a class="card" href="https://nym.com/explorer/nym-node/2561" target="_blank" rel="noopener">
         <div class="num">#4</div>
         <div class="country"><img class="flag" src="flags/gb.svg" alt="">United Kingdom</div>
         <div class="meta">Node ID <b>2561</b> · Mixnode</div>
+        <div class="sat" data-sat="2561" hidden><div class="sat-bar"><i></i></div><div class="sat-label"><span>Saturation</span><span class="sat-val"></span></div></div>
         <div class="go">View in explorer →</div>
       </a>
     </div>
@@ -117,9 +146,19 @@
     <div class="card">
       <ol>
         <li>Open the <b>Nym Wallet</b> and go to <b>Delegation</b>.</li>
-        <li>Click <b>Delegate</b> and enter the <b>Node ID</b> of one of the nodes above.</li>
+        <li>Click <b>Delegate</b> and paste the <b>Node ID</b> of a node below 100 % saturation (copy it from the table).</li>
         <li>Choose the amount of NYM, confirm, done. You can undelegate at any time.</li>
       </ol>
+      <table class="ids">
+        <thead><tr><th>Node</th><th>Node ID</th><th>Saturation</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><img class="flag" src="flags/fr.svg" alt="">France</td><td class="id">33</td><td><span class="sat-val" data-sat="33">–</span></td><td><button class="copy" type="button" data-copy="33" aria-label="Copy node ID 33">Copy</button></td></tr>
+          <tr><td><img class="flag" src="flags/ca.svg" alt="">Canada</td><td class="id">867</td><td><span class="sat-val" data-sat="867">–</span></td><td><button class="copy" type="button" data-copy="867" aria-label="Copy node ID 867">Copy</button></td></tr>
+          <tr><td><img class="flag" src="flags/es.svg" alt="">Spain</td><td class="id">1682</td><td><span class="sat-val" data-sat="1682">–</span></td><td><button class="copy" type="button" data-copy="1682" aria-label="Copy node ID 1682">Copy</button></td></tr>
+          <tr><td><img class="flag" src="flags/gb.svg" alt="">United Kingdom</td><td class="id">2561</td><td><span class="sat-val" data-sat="2561">–</span></td><td><button class="copy" type="button" data-copy="2561" aria-label="Copy node ID 2561">Copy</button></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Saturation is read live from the Nym API. Above 100 %, new stake earns reduced rewards: pick a node below it.</p>
     </div>
   </section>
 
@@ -135,5 +174,39 @@
     <p>Node4u is an independent operator, not affiliated with Nym Technologies.</p>
   </footer>
 </main>
+<script>
+// Saturation en direct ; si l'API ne répond pas, les badges restent masqués et la page reste utilisable.
+(() => {
+  const API = 'https://validator.nymtech.net/api/v1/nym-nodes/stake-saturation/';
+  const ids = [...new Set([...document.querySelectorAll('[data-sat]')].map(e => e.dataset.sat))];
+  ids.forEach(id => {
+    fetch(API + id)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => {
+        const pct = parseFloat(d.uncapped_saturation) * 100;
+        if (!isFinite(pct)) return;
+        const level = pct > 100 ? 'full' : pct >= 90 ? 'warn' : 'ok';
+        const text = Math.floor(pct) + ' %';
+        document.querySelectorAll('[data-sat="' + id + '"]').forEach(el => {
+          el.classList.add(level);
+          if (el.classList.contains('sat')) {
+            el.querySelector('.sat-val').textContent = text;
+            el.querySelector('.sat-bar i').style.width = Math.min(pct, 100) + '%';
+            el.hidden = false;
+          } else {
+            el.textContent = text;
+          }
+        });
+      })
+      .catch(() => {});
+  });
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard.writeText(b.dataset.copy).then(() => {
+      b.textContent = 'Copied'; b.classList.add('done');
+      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1500);
+    }).catch(() => {});
+  }));
+})();
+</script>
 </body>
 </html>
