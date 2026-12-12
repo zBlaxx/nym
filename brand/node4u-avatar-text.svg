@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Node4u</title>
+  <rect width="1024" height="1024" fill="#0B0D12"/>
+  <defs>
+    <path id="tA" d="M56 -67.72 L167.42 -102.97 A108 108 0 1 1 167.42 102.97 L56 67.72 C24 57.59 -24 57.59 -56 67.72 L-167.42 102.97 A108 108 0 1 1 -167.42 -102.97 L-56 -67.72 C-24 -57.59 24 -57.59 56 -67.72Z"/>
+    <use id="tB" href="#tA" transform="rotate(90)"/>
+    <clipPath id="tqA"><rect x="-600" y="-600" width="600" height="600"/><rect x="0" y="0" width="600" height="600"/></clipPath>
+    <clipPath id="tqB"><rect x="0" y="-600" width="600" height="600"/><rect x="-600" y="0" width="600" height="600"/></clipPath>
+    <mask id="tmB" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#tA" fill="none" stroke="#000" stroke-width="82" clip-path="url(#tqA)"/>
+    </mask>
+    <mask id="tmA" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#tB" fill="none" stroke="#000" stroke-width="82" clip-path="url(#tqB)"/>
+    </mask>
+  </defs>
+  <g transform="translate(512 430) scale(0.74) rotate(45)" fill="none" stroke="#F2C94C" stroke-width="58">
+    <use href="#tB" mask="url(#tmB)"/>
+    <use href="#tA" mask="url(#tmA)"/>
+  </g>
+  <text x="521" y="790" text-anchor="middle" fill="#F2C94C" font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-weight="700" font-size="104" letter-spacing="18">NODE4U</text>
+</svg>

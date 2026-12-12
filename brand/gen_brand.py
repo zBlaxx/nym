@@ -123,4 +123,33 @@ social = f"""  <defs>{GRAIN}</defs>
   <text x="640" y="550" text-anchor="middle" fill="{INK2}" font-family="{FONT}" font-size="28">Four Nym mixnodes · Privacy is a right, not a feature.</text>"""
 write("node4u-social.svg", svg(1280, 640, social, "Node4u"))
 
+# 6. Avatar avec le nom (profil Telegram dédié) : tout tient dans le cercle de recadrage
+sc = 0.40 * 1024 / (2 * HALF)
+write("node4u-avatar-text.svg", svg(1024, 1024,
+      f'  <rect width="1024" height="1024" fill="{BG}"/>\n  ' + mark_defs("t") + "\n  " + mark_group("t", 512, 430, sc) +
+      f'\n  <text x="{512 + 9}" y="790" text-anchor="middle" fill="{GOLD}" font-family="{FONT}" font-weight="700" '
+      f'font-size="104" letter-spacing="18">NODE4U</text>', "Node4u"))
+
+# 7. Avatar gravé : texte sombre dans la bande dorée des lobes (haut-gauche « NODE4U », bas-droite « NYM »)
+sc = 0.70 * 1024 / (2 * HALF)               # plus grand : le texte grossit avec, pointes des lobes à ~430 px du centre
+off = L * sc / math.sqrt(2)                 # décalage du centre des lobes sur chaque axe
+rl, fs = R * sc, BAND * sc * 0.64           # rayon médian du lobe, taille du texte
+ch = fs * 0.70
+def arc(cx, cy, r, mid, span, sweep):
+    a1, a2 = math.radians(mid - span), math.radians(mid + span)
+    if not sweep: a1, a2 = a2, a1
+    return (f"M{cx + r*math.cos(a1):.2f} {cy + r*math.sin(a1):.2f} "
+            f"A{r:.2f} {r:.2f} 0 0 {sweep} {cx + r*math.cos(a2):.2f} {cy + r*math.sin(a2):.2f}")
+tl = arc(512 - off, 512 - off, rl - ch/2, 225, 85, 1)   # sens horaire : lettres vers l'extérieur
+br = arc(512 + off, 512 + off, rl + ch/2, 45, 85, 0)    # sens anti-horaire : lettres vers le centre du lobe
+eng = f"""  <rect width="1024" height="1024" fill="{BG}"/>
+  {mark_defs("e")}
+  {mark_group("e", 512, 512, sc)}
+  <defs><path id="lobeTL" d="{tl}"/><path id="lobeBR" d="{br}"/></defs>
+  <g fill="{BG}" font-family="{FONT}" font-weight="700" font-size="{fs:.1f}" letter-spacing="{fs*0.16:.1f}" text-anchor="middle">
+    <text><textPath href="#lobeTL" startOffset="50%">NODE4U</textPath></text>
+    <text><textPath href="#lobeBR" startOffset="50%">NYM</textPath></text>
+  </g>"""
+write("node4u-avatar-engraved.svg", svg(1024, 1024, eng, "Node4u"))
+
 print("ok", int(side), Wl)
