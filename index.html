@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node4u · Nym mixnodes</title>
+<meta name="description" content="Node4u: four Nym mixnodes run by one independent operator. Auto-updates with rollback, monitored 24/7. Privacy is a right, not a feature.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+<style>
+  :root {
+    --bg: #0b0d12; --card: #141821; --line: #232a37; --ink: #e8ecf3;
+    --ink-2: #a9b2c3; --faint: #6b7588; --accent: #f2c94c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  /* Grain discret : le bruit, c'est le métier d'un mixnet */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 64px 24px 48px; position: relative; }
+  header { margin-bottom: 56px; }
+  .brand { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 12px 0 16px; letter-spacing: -.02em; }
+  .lead { font-size: 19px; color: var(--ink-2); max-width: 620px; margin: 0; }
+  h2 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin: 0 0 16px; font-weight: 700; }
+  section { margin-bottom: 56px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  a.card { color: inherit; text-decoration: none; display: block; }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .num { color: var(--accent); font-weight: 800; font-size: 14px; }
+  .country { font-size: 21px; font-weight: 700; margin: 4px 0 10px; }
+  .meta { color: var(--faint); font-size: 14px; }
+  .meta b { color: var(--ink-2); font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
+  .go { color: var(--ink-2); font-size: 14px; margin-top: 14px; }
+  a.card:hover .go { color: var(--accent); }
+  .why h3 { margin: 0 0 6px; font-size: 17px; }
+  .why p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  ol { margin: 0; padding-left: 22px; color: var(--ink-2); }
+  ol li { margin-bottom: 6px; }
+  ol b { color: var(--ink); }
+  .contact a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13px; }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">🌐 Node4u</div>
+    <h1>Four nodes, one true NYM believer.</h1>
+    <p class="lead">Independent Nym mixnodes spread over four countries. Privacy is a right, not a feature.</p>
+  </header>
+
+  <section>
+    <h2>The nodes</h2>
+    <div class="grid">
+      <a class="card" href="https://nym.com/explorer/nym-node/33" target="_blank" rel="noopener">
+        <div class="num">#1</div>
+        <div class="country">France 🇫🇷</div>
+        <div class="meta">Node ID <b>33</b> · Mixnode</div>
+        <div class="go">View in explorer →</div>
+      </a>
+      <a class="card" href="https://nym.com/explorer/nym-node/867" target="_blank" rel="noopener">
+        <div class="num">#2</div>
+        <div class="country">Canada 🇨🇦</div>
+        <div class="meta">Node ID <b>867</b> · Mixnode</div>
+        <div class="go">View in explorer →</div>
+      </a>
+      <a class="card" href="https://nym.com/explorer/nym-node/1682" target="_blank" rel="noopener">
+        <div class="num">#3</div>
+        <div class="country">Spain 🇪🇸</div>
+        <div class="meta">Node ID <b>1682</b> · Mixnode</div>
+        <div class="go">View in explorer →</div>
+      </a>
+      <a class="card" href="https://nym.com/explorer/nym-node/2561" target="_blank" rel="noopener">
+        <div class="num">#4</div>
+        <div class="country">United Kingdom 🇬🇧</div>
+        <div class="meta">Node ID <b>2561</b> · Mixnode</div>
+        <div class="go">View in explorer →</div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why delegate here</h2>
+    <div class="grid why">
+      <div class="card">
+        <h3>Auto-updates with rollback</h3>
+        <p>Every stable release is installed automatically, one node after another, outside the active set when possible. A node that fails its health check goes back to the previous version on its own.</p>
+      </div>
+      <div class="card">
+        <h3>Monitored 24/7</h3>
+        <p>Performance, version, saturation and active-set presence are watched around the clock, with alerts.</p>
+      </div>
+      <div class="card">
+        <h3>Spread out</h3>
+        <p>Four countries on two continents: no single datacenter or jurisdiction holds them all.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to delegate</h2>
+    <div class="card">
+      <ol>
+        <li>Open the <b>Nym Wallet</b> and go to <b>Delegation</b>.</li>
+        <li>Click <b>Delegate</b> and enter the <b>Node ID</b> of one of the nodes above.</li>
+        <li>Choose the amount of NYM, confirm, done. You can undelegate at any time.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p style="margin:0">Questions or a security issue to report: <a href="https://t.me/zBlaxx" rel="noopener">t.me/zBlaxx</a> on Telegram.<br>
+      <span class="meta">I will never ask for your mnemonic or ask you to sign anything.</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Node4u is an independent operator, not affiliated with Nym Technologies.</p>
+  </footer>
+</main>
+</body>
+</html>
