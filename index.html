@@ -39,7 +39,9 @@
   a.card { color: inherit; text-decoration: none; display: block; }
   a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .num { color: var(--accent); font-weight: 800; font-size: 14px; }
-  .country { font-size: 21px; font-weight: 700; margin: 4px 0 10px; }
+  .country { font-size: 21px; font-weight: 700; margin: 4px 0 10px; display: flex; align-items: center; gap: 10px; }
+  /* Drapeaux en SVG (flag-icons, MIT) : Windows n'affiche pas les emojis de drapeaux */
+  .flag { width: 28px; height: 21px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
   .meta { color: var(--faint); font-size: 14px; }
   .meta b { color: var(--ink-2); font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
   .go { color: var(--ink-2); font-size: 14px; margin-top: 14px; }
@@ -67,25 +69,25 @@
     <div class="grid">
       <a class="card" href="https://nym.com/explorer/nym-node/33" target="_blank" rel="noopener">
         <div class="num">#1</div>
-        <div class="country">France 🇫🇷</div>
+        <div class="country"><img class="flag" src="flags/fr.svg" alt="">France</div>
         <div class="meta">Node ID <b>33</b> · Mixnode</div>
         <div class="go">View in explorer →</div>
       </a>
       <a class="card" href="https://nym.com/explorer/nym-node/867" target="_blank" rel="noopener">
         <div class="num">#2</div>
-        <div class="country">Canada 🇨🇦</div>
+        <div class="country"><img class="flag" src="flags/ca.svg" alt="">Canada</div>
         <div class="meta">Node ID <b>867</b> · Mixnode</div>
         <div class="go">View in explorer →</div>
       </a>
       <a class="card" href="https://nym.com/explorer/nym-node/1682" target="_blank" rel="noopener">
         <div class="num">#3</div>
-        <div class="country">Spain 🇪🇸</div>
+        <div class="country"><img class="flag" src="flags/es.svg" alt="">Spain</div>
         <div class="meta">Node ID <b>1682</b> · Mixnode</div>
         <div class="go">View in explorer →</div>
       </a>
       <a class="card" href="https://nym.com/explorer/nym-node/2561" target="_blank" rel="noopener">
         <div class="num">#4</div>
-        <div class="country">United Kingdom 🇬🇧</div>
+        <div class="country"><img class="flag" src="flags/gb.svg" alt="">United Kingdom</div>
         <div class="meta">Node ID <b>2561</b> · Mixnode</div>
         <div class="go">View in explorer →</div>
       </a>
