@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 400">
+  <title>Node4u</title>
+  <defs>
+    <path id="lA" d="M56 -67.72 L167.42 -102.97 A108 108 0 1 1 167.42 102.97 L56 67.72 C24 57.59 -24 57.59 -56 67.72 L-167.42 102.97 A108 108 0 1 1 -167.42 -102.97 L-56 -67.72 C-24 -57.59 24 -57.59 56 -67.72Z"/>
+    <use id="lB" href="#lA" transform="rotate(90)"/>
+    <clipPath id="lqA"><rect x="-600" y="-600" width="600" height="600"/><rect x="0" y="0" width="600" height="600"/></clipPath>
+    <clipPath id="lqB"><rect x="0" y="-600" width="600" height="600"/><rect x="-600" y="0" width="600" height="600"/></clipPath>
+    <mask id="lmB" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#lA" fill="none" stroke="#000" stroke-width="82" clip-path="url(#lqA)"/>
+    </mask>
+    <mask id="lmA" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#lB" fill="none" stroke="#000" stroke-width="82" clip-path="url(#lqB)"/>
+    </mask>
+  </defs>
+  <g transform="translate(200 200) scale(0.62) rotate(45)" fill="none" stroke="#F2C94C" stroke-width="58">
+    <use href="#lB" mask="url(#lmB)"/>
+    <use href="#lA" mask="url(#lmA)"/>
+  </g>
+  <text x="436" y="243.2" fill="#F2C94C" font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-weight="700" font-size="120" letter-spacing="21.6">NODE4U</text>
+</svg>

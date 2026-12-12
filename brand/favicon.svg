@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Node4u</title>
+  <rect width="64" height="64" rx="14" fill="#0B0D12"/>
+  <defs>
+    <path id="fA" d="M56 -67.72 L167.42 -102.97 A108 108 0 1 1 167.42 102.97 L56 67.72 C24 57.59 -24 57.59 -56 67.72 L-167.42 102.97 A108 108 0 1 1 -167.42 -102.97 L-56 -67.72 C-24 -57.59 24 -57.59 56 -67.72Z"/>
+    <use id="fB" href="#fA" transform="rotate(90)"/>
+    <clipPath id="fqA"><rect x="-600" y="-600" width="600" height="600"/><rect x="0" y="0" width="600" height="600"/></clipPath>
+    <clipPath id="fqB"><rect x="0" y="-600" width="600" height="600"/><rect x="-600" y="0" width="600" height="600"/></clipPath>
+    <mask id="fmB" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#fA" fill="none" stroke="#000" stroke-width="82" clip-path="url(#fqA)"/>
+    </mask>
+    <mask id="fmA" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#fB" fill="none" stroke="#000" stroke-width="82" clip-path="url(#fqB)"/>
+    </mask>
+  </defs>
+  <g transform="translate(32 32) scale(0.09) rotate(45)" fill="none" stroke="#F2C94C" stroke-width="58">
+    <use href="#fB" mask="url(#fmB)"/>
+    <use href="#fA" mask="url(#fmA)"/>
+  </g>
+</svg>

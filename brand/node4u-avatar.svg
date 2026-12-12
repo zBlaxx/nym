@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Node4u</title>
+  <rect width="1024" height="1024" fill="#0B0D12"/>
+  <defs>
+    <path id="aA" d="M56 -67.72 L167.42 -102.97 A108 108 0 1 1 167.42 102.97 L56 67.72 C24 57.59 -24 57.59 -56 67.72 L-167.42 102.97 A108 108 0 1 1 -167.42 -102.97 L-56 -67.72 C-24 -57.59 24 -57.59 56 -67.72Z"/>
+    <use id="aB" href="#aA" transform="rotate(90)"/>
+    <clipPath id="aqA"><rect x="-600" y="-600" width="600" height="600"/><rect x="0" y="0" width="600" height="600"/></clipPath>
+    <clipPath id="aqB"><rect x="0" y="-600" width="600" height="600"/><rect x="-600" y="0" width="600" height="600"/></clipPath>
+    <mask id="amB" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#aA" fill="none" stroke="#000" stroke-width="82" clip-path="url(#aqA)"/>
+    </mask>
+    <mask id="amA" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#aB" fill="none" stroke="#000" stroke-width="82" clip-path="url(#aqB)"/>
+    </mask>
+  </defs>
+  <g transform="translate(512 512) scale(1.07) rotate(45)" fill="none" stroke="#F2C94C" stroke-width="58">
+    <use href="#aB" mask="url(#amB)"/>
+    <use href="#aA" mask="url(#amA)"/>
+  </g>
+</svg>

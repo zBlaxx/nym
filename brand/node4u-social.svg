@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <title>Node4u</title>
+  <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter></defs>
+  <rect width="1280" height="640" fill="#0B0D12"/>
+  <rect width="1280" height="640" filter="url(#grain)"/>
+  <defs>
+    <path id="sA" d="M56 -67.72 L167.42 -102.97 A108 108 0 1 1 167.42 102.97 L56 67.72 C24 57.59 -24 57.59 -56 67.72 L-167.42 102.97 A108 108 0 1 1 -167.42 -102.97 L-56 -67.72 C-24 -57.59 24 -57.59 56 -67.72Z"/>
+    <use id="sB" href="#sA" transform="rotate(90)"/>
+    <clipPath id="sqA"><rect x="-600" y="-600" width="600" height="600"/><rect x="0" y="0" width="600" height="600"/></clipPath>
+    <clipPath id="sqB"><rect x="0" y="-600" width="600" height="600"/><rect x="-600" y="0" width="600" height="600"/></clipPath>
+    <mask id="smB" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#sA" fill="none" stroke="#000" stroke-width="82" clip-path="url(#sqA)"/>
+    </mask>
+    <mask id="smA" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1200" height="1200">
+      <rect x="-600" y="-600" width="1200" height="1200" fill="#fff"/>
+      <use href="#sB" fill="none" stroke="#000" stroke-width="82" clip-path="url(#sqB)"/>
+    </mask>
+  </defs>
+  <g transform="translate(640 250) scale(0.54) rotate(45)" fill="none" stroke="#F2C94C" stroke-width="58">
+    <use href="#sB" mask="url(#smB)"/>
+    <use href="#sA" mask="url(#smA)"/>
+  </g>
+  <text x="640" y="490" text-anchor="middle" fill="#F2C94C" font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-weight="700" font-size="64" letter-spacing="12">NODE4U</text>
+  <text x="640" y="550" text-anchor="middle" fill="#A9B2C3" font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="28">Four Nym mixnodes · Privacy is a right, not a feature.</text>
+</svg>
